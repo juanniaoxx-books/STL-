@@ -1,0 +1,137 @@
+# 现代 C++ 对照标注：section 为章内小节号（不含章号前缀），body 为 Markdown。
+notes:
+  - chapter: 1
+    section: "1.1"
+    title: "与现代 C++ 的差异"
+    body: |
+      原书写作时 C++98 尚未定案，SGI STL 是标准草案的重要蓝本。C++98 起，容器、迭代器、算法与仿函数才被正式写入 ISO/IEC 14882；C++11 又加入右值引用、移动语义、`auto`、范围 for、变参模板与 `constexpr`，C++20 加入 concepts 与 ranges。
+
+      因此书中的 `__STL_*` 宏、`stl_config.h`、`__type_traits` 等名字都是 SGI 实现细节，不是标准接口；阅读时要把「SGI 实现」与「标准要求」分开。
+
+  - chapter: 1
+    section: "1.5"
+    title: "与现代 C++ 的差异"
+    body: |
+      P.J. Plauger 的 PJ STL 与 Rogue Wave 的 RW STL 都是 C++98 之前的商业实现。今天 MSVC 使用 Microsoft STL（Dinkumware 血统），GCC 使用 libstdc++，Clang 使用 libc++。
+
+      标准只保证无扩展名的头文件（如 `<vector>`）；`<vector.h>`、`<iostream.h>` 这类带 `.h` 的头文件已不再是可移植的标准头文件。
+
+  - chapter: 1
+    section: "1.9"
+    title: "与现代 C++ 的差异"
+    body: |
+      - `static const int` 的类内初始化在 C++98 已允许，但只有整型/枚举常量能用于常量表达式；C++11 起可用 `constexpr`，C++17 起可用 `inline static` 变量。
+      - `std::auto_ptr` 在 C++11 被弃用、C++17 移除，改用 `std::unique_ptr`；书中的 `auto_ptr` 语义（拷贝即转移）容易误用。
+      - traits 技法仍是标准库的基础，但 C++11 的 `decltype`、`std::declval`、`std::enable_if` 与 C++20 的 concepts 提供了更直接的写法。
+
+  - chapter: 2
+    section: "2.1"
+    title: "与现代 C++ 的差异"
+    body: |
+      C++11 起 allocator 模型改为「有状态分配器 + `std::allocator_traits`」：容器通过 traits 访问 `allocate/deallocate/construct/destroy`，不再要求 allocator 直接提供全部成员。C++17 起 `std::allocator<T>::construct/destroy` 被弃用，C++20 移除；`std::allocator<void>` 也被移除。
+
+      书中的 `JJ::allocator` 只是教学示例，不能直接用于现代标准容器。
+
+  - chapter: 2
+    section: "2.2"
+    title: "与现代 C++ 的差异"
+    body: |
+      SGI 的二级配置器 `__default_alloc_template` 用自由链表和内存池管理小对象，这套实现不属于 C++ 标准。现代标准库通常直接使用 `operator new/delete`，或用 C++17 的 `std::pmr`（`memory_resource`、`polymorphic_allocator`）组合内存资源。
+
+      C++17 还引入了对齐版 `operator new(size_t, std::align_val_t)`；书中「8 字节对齐」的假设在现代平台上已不成立。
+
+  - chapter: 2
+    section: "2.3"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::uninitialized_copy/fill/fill_n` 仍在 `<memory>` 中，但实现要处理异常安全与 `std::is_trivially_copyable` 优化。C++17 增加了 `std::uninitialized_default_construct` 等函数，C++20 增加了 `std::construct_at`、`std::destroy_at`，并允许在 constexpr 中使用。
+
+  - chapter: 3
+    section: "3.4"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::iterator_traits` 仍是标准设施，但 `std::iterator` 基类在 C++17 被弃用，后续标准移除。C++20 起 `iterator_traits` 还识别 `iterator_concept` 与 `contiguous_iterator_tag`；ranges 库提供 `std::ranges::iterator_t`、`std::ranges::range_value_t` 等别名。
+
+      书中的偏特化推导仍值得学习，因为标准库实现至今仍在用同一套思路。
+
+  - chapter: 3
+    section: "3.7"
+    title: "与现代 C++ 的差异"
+    body: |
+      SGI 的 `__type_traits` 是编译器内建 traits 的早期形式。现代标准库使用 `<type_traits>` 中的 `std::is_trivially_copyable`、`std::is_trivially_destructible`、`std::is_nothrow_move_constructible` 等；C++20 的 concepts 进一步把这类约束写成可读的 `requires` 表达式。
+
+  - chapter: 4
+    section: "4.2"
+    title: "与现代 C++ 的差异"
+    body: |
+      书中 `vector` 的 `start/finish/end_of_storage` 三指针结构，现代实现基本沿用；但增长策略、异常保证与接口已经变化：C++11 加入 `emplace_back`、`shrink_to_fit`、`data()`、移动语义，C++20 起 `vector` 可在 constexpr 中使用。
+
+      `std::vector<bool>` 仍是特化，不满足一般容器的全部要求，不要把它当作普通 `vector<bool>` 使用。
+
+  - chapter: 4
+    section: "4.7"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::push_heap/pop_heap/make_heap/sort_heap` 仍在 `<algorithm>` 中；C++11 增加了 `is_heap`、`is_heap_until`，C++20 起这些算法为 constexpr。`std::priority_queue` 默认以 `vector` 为底层容器、`less` 为比较器。
+
+  - chapter: 4
+    section: "4.9"
+    title: "与现代 C++ 的差异"
+    body: |
+      `slist` 不是标准容器。C++11 引入 `std::forward_list`，接口与 `slist` 类似但不完全相同：`forward_list` 不提供 `size()`，而提供 `before_begin`、`insert_after`、`erase_after`、`splice_after`。
+
+  - chapter: 5
+    section: "5.2"
+    title: "与现代 C++ 的差异"
+    body: |
+      RB-tree 仍是 libstdc++、libc++ 中 `set/map` 的常用底层结构，但标准不规定实现。C++17 起 `set/map` 提供 `extract`/`merge`（node handle），C++20 起提供 `contains`；书中的 `insert_unique`、`insert_equal` 等是 SGI 内部接口，不是标准接口。
+
+  - chapter: 5
+    section: "5.7"
+    title: "与现代 C++ 的差异"
+    body: |
+      `hash_set/hash_map/hash_multiset/hash_multimap` 是 SGI 扩展，不是标准容器。C++11 引入 `std::unordered_set/unordered_map/unordered_multiset/unordered_multimap`，桶接口（`bucket_count`、`load_factor`、`rehash`）、迭代器失效规则都由标准规定；C++20 起增加 `contains`。
+
+  - chapter: 6
+    section: "6.3"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::accumulate` 等仍在 `<numeric>`；C++17 增加了 `std::reduce`、`std::transform_reduce`、`std::inclusive_scan` 等并行友好算法，C++20 起大量算法为 constexpr，ranges 库提供 `std::ranges::` 版本。
+
+  - chapter: 6
+    section: "6.7.7"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::random_shuffle` 在 C++14 被弃用、C++17 移除；应使用 `std::shuffle(first, last, g)`，其中 `g` 是 UniformRandomBitGenerator（如 `std::mt19937`）。书中的实现依赖 `rand()`，随机数质量与可复现性都较差。
+
+  - chapter: 6
+    section: "6.7.9"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::sort` 要求随机访问迭代器，标准要求约 O(N log N) 次比较（实现通常用 introsort 保证最坏情况）；`std::stable_sort` 需要额外内存；`std::list::sort` 是成员函数。C++20 起可用 `std::ranges::sort` 直接接受范围，但 `std::sort` 本身仍不是 constexpr。
+
+  - chapter: 7
+    section: "7.2"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::unary_function`、`std::binary_function` 在 C++11 被弃用、C++17 移除；`std::bind1st/bind2nd` 同样在 C++11 弃用、C++17 移除。现代写法是 lambda、`std::bind`（C++11）与 `std::function`（C++11），C++20 起可用 concepts 约束可调用对象。
+
+  - chapter: 7
+    section: "7.6"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::identity` 在 C++20 加入 `<functional>`；`select1st/select2nd/project1st/project2nd` 是 SGI 扩展，标准库没有对应物，现代代码用 lambda 或 `std::mem_fn`。
+
+  - chapter: 8
+    section: "8.1"
+    title: "与现代 C++ 的差异"
+    body: |
+      `std::auto_ptr` 在 C++11 被弃用、C++17 移除，书中以 `auto_ptr` 作为迭代器/配接器示例的写法已不可移植。现代智能指针是 `std::unique_ptr`（独占所有权）与 `std::shared_ptr`（共享所有权）；`std::insert_iterator`、`std::back_insert_iterator`、`std::front_insert_iterator` 仍然保留。
+
+  - chapter: 8
+    section: "8.4"
+    title: "与现代 C++ 的差异"
+    body: |
+      `not1/not2`、`bind1st/bind2nd`、`compose1/compose2`、`ptr_fun`、`mem_fun/mem_fun_ref` 都已从标准库移除（C++17）。替代品是 lambda、`std::not_fn`（C++17）、`std::bind`（C++11）、`std::mem_fn`（C++11）与 `std::function`（C++11）。
+
+      `std::auto_ptr` 也在 C++17 被移除；现代智能指针是 `std::unique_ptr` 与 `std::shared_ptr`。

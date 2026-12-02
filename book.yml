@@ -1,0 +1,21 @@
+book:
+  title: STL源码剖析
+  en_title: The Annotated STL Sources
+  edition: 2002 年 6 月第 1 版
+  authors: 侯捷
+  publisher: 华中科技大学出版社
+  site_url: https://juanniaoxx.github.io/STL-/
+  repo: https://github.com/juanniaoxx/STL-
+volumes:
+  - {"no": 第一卷, zh: 基础设施, en: Foundations}
+  - {"no": 第二卷, zh: 容器, en: Containers}
+  - {"no": 第三卷, zh: 算法与配接器, en: Algorithms & Adapters}
+chapters:
+  - {num: 1, src: c1.md, vol: 0, zh: STL 概论与版本简介, en: STL Overview and Implementations}
+  - {num: 2, src: c2.md, vol: 0, zh: 空间配置器, en: Allocators}
+  - {num: 3, src: c3.md, vol: 0, zh: 迭代器概念与 traits 编程技法, en: Iterators and Traits}
+  - {num: 4, src: c4.md, vol: 1, zh: 序列式容器, en: Sequence Containers}
+  - {num: 5, src: c5.md, vol: 1, zh: 关联式容器, en: Associative Containers}
+  - {num: 6, src: c6.md, vol: 2, zh: 算法, en: Algorithms}
+  - {num: 7, src: c7.md, vol: 2, zh: 仿函数, en: Functors}
+  - {num: 8, src: c8.md, vol: 2, zh: 配接器, en: Adapters}

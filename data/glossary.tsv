@@ -1,0 +1,44 @@
+en	zh	note	chapter
+allocator	空间配置器	负责空间配置与释放的组件	2
+sub-allocation	次配置力	二级配置器对小额内存的再分配	2
+free list	自由链表	二级配置器管理空闲小块的链表	2
+memory pool	内存池	批量取得大块内存再切分的机制	2
+placement new	定位 new	在指定地址上构造对象	2
+iterator	迭代器	容器与算法之间的胶合剂	3
+traits	特性萃取	用模板偏特化从型别中萃取信息的技法	3
+associated types	相应型别	迭代器内部定义的五种型别	3
+iterator_category	迭代器类型	标记迭代器能力的标签型别	3
+sequence container	序列式容器	元素按线性次序排列的容器	4
+associative container	关联式容器	按键值组织元素的容器	5
+vector	向量	连续存储、可动态增长的序列容器	4
+list	链表	双向环状链表	4
+deque	双端队列	分段连续存储、可在两端增删的序列容器	4
+stack	栈	后进先出的容器配接器	4
+queue	队列	先进先出的容器配接器	4
+heap	堆	以数组隐式表述的完全二叉树	4
+priority_queue	优先队列	以 heap 为底层的容器配接器	4
+slist	单向链表	SGI 扩展的单向链表	4
+RB-tree	红黑树	带颜色约束的平衡二叉搜索树	5
+hashtable	散列表	以桶与散列函数组织元素的表	5
+bucket	桶	散列表中存放节点的位置	5
+rehash	表格重整	散列表元素过多时重建桶数组	5
+set	集合	以 RB-tree 实现的唯一键集合	5
+map	映射	以 RB-tree 实现的键值映射	5
+multiset	多重集合	允许重复键的集合	5
+multimap	多重映射	允许重复键的映射	5
+functor	仿函数	重载了函数调用运算符的对象	7
+adaptable	可配接	带有型别定义、可被配接器修饰的仿函数	7
+predicate	判断式	返回真假值的可调用对象	7
+adapter	配接器	修饰容器、迭代器或仿函数接口的组件	8
+insert iterator	插入迭代器	把赋值变成插入操作的迭代器配接器	8
+reverse iterator	反向迭代器	把前进变成后退的迭代器配接器	8
+stream iterator	流迭代器	把输入输出流包装成迭代器	8
+algorithm	算法	作用于元素区间的一组操作	6
+mutating algorithm	质变算法	会改变操作对象内容的算法	6
+nonmutating algorithm	非质变算法	不改变操作对象内容的算法	6
+complexity	复杂度	算法所需时间或空间随数据量增长的量级	6
+introsort	内省排序	结合快速排序、堆排序与插入排序的混合排序	6
+stable sort	稳定排序	相等元素的相对次序保持不变的排序	6
+partial specialization	偏特化	对模板部分参数进行特化	3
+type_traits	型别特征	在编译期判断型别性质的 traits	3
+auto_ptr	自动指针	C++98 的独占式智能指针，C++17 移除	1

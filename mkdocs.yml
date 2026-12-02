@@ -1,0 +1,124 @@
+# ---------------------------------------------------------------------------
+# STL源码剖析 · 中文重排 —— MkDocs + Material
+# 章节页、目录、术语表由 scripts/build_site.py 生成；nav 会自动写入标记区间
+# ---------------------------------------------------------------------------
+site_name: STL源码剖析
+site_url: https://juanniaoxx.github.io/STL-/
+site_description: STL源码剖析 · 中文重排 · 现代 C++ 对照
+site_author: 侯捷 著
+copyright: 重排本仅供学习交流 · 原书版权归原作者与出版方所有
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  font: false
+  favicon: assets/favicon.svg
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+      separator: '[\s\-\.，。；：、！？（）《》]+'
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      title: 本页目录
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      pygments_lang_class: true
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+
+not_in_nav: |
+  /index.md
+  /contents.md
+
+# NAV:START
+nav:
+  - 第一卷　基础设施:
+      - 第 1 章　STL 概论与版本简介: chapters/ch01.md
+      - 第 2 章　空间配置器: chapters/ch02.md
+      - 第 3 章　迭代器概念与 traits 编程技法: chapters/ch03.md
+  - 第二卷　容器:
+      - 第 4 章　序列式容器: chapters/ch04.md
+      - 第 5 章　关联式容器: chapters/ch05.md
+  - 第三卷　算法与配接器:
+      - 第 6 章　算法: chapters/ch06.md
+      - 第 7 章　仿函数: chapters/ch07.md
+      - 第 8 章　配接器: chapters/ch08.md
+  - 前言: preface.md
+  - 附录:
+      - 术语表: glossary.md
+      - 原书附录: appendix.md
+      - 关于本书: about.md
+# NAV:END
+
+extra:
+  generator: false
+  homepage: .
+  repo: https://github.com/juanniaoxx/STL-
+  # BOOKNAV:START
+  booknav:
+    - text: 首页
+      link: .
+    - text: 目录
+      link: contents/
+    - text: 前言
+      link: preface/
+    - text: 卷
+      children:
+        - text: 第一卷　基础设施
+          link: chapters/ch01/
+        - text: 第二卷　容器
+          link: chapters/ch04/
+        - text: 第三卷　算法与配接器
+          link: chapters/ch06/
+    - text: 附录
+      children:
+        - text: 术语表
+          link: glossary/
+        - text: 关于本书
+          link: about/
+# BOOKNAV:END
+
+extra_css:
+  - assets/css/book.css
+
+extra_javascript:
+  - assets/js/book.js
