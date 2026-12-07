@@ -3,7 +3,7 @@
 # 章节页、目录、术语表由 scripts/build_site.py 生成；nav 会自动写入标记区间
 # ---------------------------------------------------------------------------
 site_name: STL源码剖析
-site_url: https://juanniaoxx.github.io/STL-/
+site_url: https://juanniaoxx-books.github.io/STL-/
 site_description: STL源码剖析 · 中文重排 · 现代 C++ 对照
 site_author: 侯捷 著
 copyright: 重排本仅供学习交流 · 原书版权归原作者与出版方所有
@@ -92,7 +92,7 @@ nav:
 extra:
   generator: false
   homepage: .
-  repo: https://github.com/juanniaoxx/STL-
+  repo: https://github.com/juanniaoxx-books/STL-
   # BOOKNAV:START
   booknav:
     - text: 首页

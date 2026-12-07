@@ -4,7 +4,7 @@
 
 中文译注 · 侯捷 · 华中科技大学出版社 · 2002 年 6 月第 1 版
 
-[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx.github.io/STL-/) · [完整目录](https://juanniaoxx.github.io/STL-/contents/) · [术语表](https://juanniaoxx.github.io/STL-/glossary/) · [GitHub 源码](https://github.com/juanniaoxx/STL-)
+[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx-books.github.io/STL-/) · [完整目录](https://juanniaoxx-books.github.io/STL-/contents/) · [术语表](https://juanniaoxx-books.github.io/STL-/glossary/) · [GitHub 源码](https://github.com/juanniaoxx-books/STL-)
 
 > 逐行剖析 SGI STL 的配置器、迭代器、容器与算法，并标注现代 C++ 差异。
 
@@ -59,7 +59,7 @@
 - 8 章正文按三卷重排：基础设施、容器、算法与配接器。
 - 对 C++11/14/17/20 已改变的结论标注「与现代 C++ 的差异」。
 - 133 幅原书插图与代码版式重建，可直接检索与复制。
-- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx.github.io/STL-/glossary/)收录 43 条。
+- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx-books.github.io/STL-/glossary/)收录 43 条。
 - 全文可检索，支持浅色/深色模式、字号调节与阅读进度；插图可点击放大；代码块可一键复制。
 
 ## 书库导航
@@ -68,9 +68,9 @@
 
 | 分类 | 书目 |
 | --- | --- |
-| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx.github.io/APUN-Chinese/) · [Linux/UNIX 系统编程接口](https://juanniaoxx.github.io/Linux-UNIX-/) |
-| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx.github.io/C-Concurrency-in-Action-Chinese-Version/) · **STL源码剖析** |
-| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx.github.io/CMU15445_Book/) · [数据密集型应用系统设计](https://juanniaoxx.github.io/DDIA-Chinese/) · [计算机网络：自顶向下方法](https://juanniaoxx.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx.github.io/CTCI-Chinese-Version/) |
+| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx-books.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx-books.github.io/APUN-Chinese/) · [Linux/UNIX 系统编程接口](https://juanniaoxx-books.github.io/Linux-UNIX-/) |
+| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx-books.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx-books.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx-books.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx-books.github.io/C-Concurrency-in-Action-Chinese-Version/) · **STL源码剖析** |
+| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx-books.github.io/CMU15445_Book/) · [数据密集型应用系统设计](https://juanniaoxx-books.github.io/DDIA-Chinese/) · [计算机网络：自顶向下方法](https://juanniaoxx-books.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx-books.github.io/CTCI-Chinese-Version/) |
 
 ## 版权说明
 

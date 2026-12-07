@@ -4,8 +4,8 @@ book:
   edition: 2002 年 6 月第 1 版
   authors: 侯捷
   publisher: 华中科技大学出版社
-  site_url: https://juanniaoxx.github.io/STL-/
-  repo: https://github.com/juanniaoxx/STL-
+  site_url: https://juanniaoxx-books.github.io/STL-/
+  repo: https://github.com/juanniaoxx-books/STL-
 volumes:
   - {"no": 第一卷, zh: 基础设施, en: Foundations}
   - {"no": 第二卷, zh: 容器, en: Containers}
