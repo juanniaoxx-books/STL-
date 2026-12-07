@@ -1,131 +1,77 @@
-# STL源码剖析 · 中文重排本
+# STL源码剖析
 
-> 《STL源码剖析》（The Annotated STL Sources，侯捷著，华中科技大学出版社，2002）的扫描版重排项目。
-> 逐页 OCR → 版面重建 → 现代 C++ 对照标注 → MkDocs + Material 站点。
+**The Annotated STL Sources**
 
-## 本书站点
+中文译注 · 侯捷 · 华中科技大学出版社 · 2002 年 6 月第 1 版
 
-- 在线阅读：<https://juanniaoxx.github.io/STL-/>
-- 仓库：<https://github.com/juanniaoxx/STL->
-- 正文：第 1–8 章，按「基础设施 / 容器 / 算法与配接器」编为三卷。
-- 附：原书引介、自序、前言；原书附录 A/B/C；全书术语表。
-- 标注：凡原书结论在 C++11/14/17/20 中已改变者，以 `!!! warning "与现代 C++ 的差异"` 标出。
+[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx.github.io/STL-/) · [完整目录](https://juanniaoxx.github.io/STL-/contents/) · [术语表](https://juanniaoxx.github.io/STL-/glossary/) · [GitHub 源码](https://github.com/juanniaoxx/STL-)
 
-## 重排流程
+> 逐行剖析 SGI STL 的配置器、迭代器、容器与算法，并标注现代 C++ 差异。
 
-```bash
-# 1. 逐页 OCR（macOS Vision；已在 work/ocr、work/ocr_en 留有结果）
-python3 work/render_pages.py
+## 导读
 
-# 2. 版面重建（段落、标题、代码、图、表、脚注）
-python3 scripts/reflow_book.py --all
+侯捷《STL源码剖析》是中文世界理解 STL 实现的经典。它以 SGI STL 为样本，逐层拆解空间配置器、迭代器与 traits 编程、序列式与关联式容器、算法、仿函数与配接器，把「容器如何增长、迭代器如何分类、算法如何泛化」讲透。
 
-# 3. 注入现代 C++ 对照标注
-PYTHONPATH=/tmp/pdflibs python3 scripts/add_modern_notes.py
+本重排本按原书 8 章编为三卷，扫描页面经 OCR 与版面重建；凡原书结论在 C++11/14/17/20 中已经改变的地方，都用「与现代 C++ 的差异」提示标出，避免照搬旧结论。
 
-# 4. 生成站点并校验
-PYTHONPATH=/tmp/pdflibs python3 scripts/build_site.py
-mkdocs build --strict
-PYTHONPATH=/tmp/pdflibs python3 scripts/check_links.py
-```
+**适合读者**：已经会用 STL、想进一步理解其实现的 C++ 开发者；准备阅读源码、深入学习泛型编程的人。
 
-> 说明：扫描件没有文字层，代码中的 `l/1`、`0/O`、`::`、全角括号等 OCR 易错处已按上下文校订，但仍建议以原书和 SGI STL 源码为准。
+**阅读建议**
 
----
+- 第一卷（第 1–3 章）是地基，尤其第 3 章的 traits 贯穿后续容器与算法。
+- 第二卷（第 4–5 章）讲容器，第三卷（第 6–8 章）讲算法、仿函数与配接器。
+- 遇到与现代 C++ 不一致的结论，留意页面中的差异提示。
 
-# 附：通用套件说明
+## 内容概览
 
-把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
+第 1–8 章正文，附原书引介、自序、前言与附录 A–C、术语表。
 
-## 一、最快路径
+| 卷 | 主题 | 范围 | 篇数 |
+| --- | --- | --- | --- |
+| 第一卷 | 基础设施 | 第 1–3 章 | 3 |
+| 第二卷 | 容器 | 第 4–5 章 | 2 |
+| 第三卷 | 算法与配接器 | 第 6–8 章 | 3 |
 
-1. **装依赖**（只需一次）：
-   ```bash
-   python3 -m venv .venv
-   .venv/bin/pip install -r requirements.txt
-   ```
+<details>
+<summary>展开完整章目（8 篇）</summary>
 
-2. **初始化项目**：把套件目录当工作区，原书 PDF 放在任意位置：
-   ```bash
-   python scripts/init_book.py --pdf "/path/book.pdf" \
-       --title "数据库系统概念" --en-title "Database System Concepts" \
-       --edition "第七版" --authors "Abraham Silberschatz 等" \
-       --publisher "McGraw-Hill, 2020" --dest .
-   ```
-   生成 `book.yml`（章与卷）、`mkdocs.yml`、`docs/`、`images/`、`work/` 等。
-   然后手工把 `book.yml` 里每章的 `zh: 第N章` 改成真正的中文标题（这是唯一必须手改的地方）。
+**第一卷　基础设施**
 
-3. **把 `TRANSLATION_WORKFLOW.md` 整段交给 AI agent**，并把里面的
-   `{{PDF_PATH}}`、`{{SITE_DIR}}` 等占位符换成本项目的实际值。
-   agent 会按「抽取 → 裁图 → 切分 → 并行翻译 → 统稿 → 构建 → 提交」逐章推进。
+- 第 1 章　STL 概论与版本简介
+- 第 2 章　空间配置器
+- 第 3 章　迭代器概念与 traits 编程技法
 
-## 二、目录结构
+**第二卷　容器**
 
-```text
-book.yml                 卷与章的注册表（唯一的项目配置）
-mkdocs.yml               站点配置（nav 由脚本写入标记区间）
-scripts/
-  init_book.py           读 PDF 目录，生成 project 骨架
-  extract_pdf.py         按章抽取英文正文（带页码标记）
-  crop_figures.py        按图题自动裁切插图（PyMuPDF）
-  split_chapter.py       按页把一章切成若干分片
-  assemble_chapter.py    合并分片：脚注重编号、断句拼接、注号重排
-  build_site.py          生成章节页/目录/术语表/导航/封面统计
-  check_links.py         检查站内链接与锚点
-templates/               首页、关于页、mkdocs、译文规范模板
-theme/                   CSS、JS、字体、页头与 404 覆写
-docs/                    站点源（首页、关于、assets、生成物）
-images/chNN/             每章插图
-data/glossary.tsv        全书术语表（en / zh / note / chapter）
-work/                    抽取的原文、译文草稿、导读（不入库）
-```
+- 第 4 章　序列式容器
+- 第 5 章　关联式容器
 
-## 三、逐章操作（手工版）
+**第三卷　算法与配接器**
 
-```bash
-# 1. 抽取一章（BOOK_PDF 也可用环境变量）
-.venv/bin/python scripts/extract_pdf.py --pdf "$BOOK_PDF" --chapter 15
+- 第 6 章　算法
+- 第 7 章　仿函数
+- 第 8 章　配接器
 
-# 2. 裁图（生成 images/ch15/fig-15-N.png）
-.venv/bin/python scripts/crop_figures.py --pdf "$BOOK_PDF" --chapter 15
+</details>
 
-# 3. 切分（页码见 PDF 书签）
-.venv/bin/python scripts/split_chapter.py --chapter 15 \
-  --spec "A:718-729:15.1 概述/15.2 代价,B:730-747:15.4 排序/15.5 连接,C:748-764:其余"
+## 译本特色
 
-# 4. 派单翻译（见 TRANSLATION_WORKFLOW.md 的模板），草稿写到 work/drafts/ch15.partA.md 等
+- 8 章正文按三卷重排：基础设施、容器、算法与配接器。
+- 对 C++11/14/17/20 已改变的结论标注「与现代 C++ 的差异」。
+- 133 幅原书插图与代码版式重建，可直接检索与复制。
+- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx.github.io/STL-/glossary/)收录 43 条。
+- 全文可检索，支持浅色/深色模式、字号调节与阅读进度；插图可点击放大；代码块可一键复制。
 
-# 5. 写章首材料
-#    work/ch15_abstract.md（本章导读）
-#    work/ch15_intro.md（章首总述段）
-#    work/ch15_terms.tsv（新增术语，en/zh/说明）
+## 书库导航
 
-# 6. 统稿
-.venv/bin/python scripts/assemble_chapter.py --chapter 15 --parts A,B,C
+同一书架上的全部书目：
 
-# 7. 构建
-.venv/bin/python scripts/build_site.py
-.venv/bin/mkdocs build --strict
-.venv/bin/mkdocs serve        # 预览 http://127.0.0.1:8000/<site_url 路径>/
-```
+| 分类 | 书目 |
+| --- | --- |
+| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx.github.io/APUN-Chinese/) · [Linux/UNIX 系统编程接口](https://juanniaoxx.github.io/Linux-UNIX-/) |
+| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx.github.io/C-Concurrency-in-Action-Chinese-Version/) · **STL源码剖析** |
+| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx.github.io/CMU15445_Book/) · [数据密集型应用系统设计](https://juanniaoxx.github.io/DDIA-Chinese/) · [计算机网络：自顶向下方法](https://juanniaoxx.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx.github.io/CTCI-Chinese-Version/) |
 
-## 四、质量闸门
+## 版权说明
 
-- `mkdocs build --strict` 必须零警告；
-- `python scripts/check_links.py` 无缺失链接、无缺失锚点；
-- 截图抽查：章节页顶部、一个代码块、一幅图、一处表格、页脚；
-- 术语一致性：新词不得与 `data/glossary.tsv` 冲突；
-- 每章单独 commit，便于回滚。
-
-## 五、发布到 GitHub Pages
-
-本仓库已配置好：
-
-1. 远程仓库：<https://github.com/juanniaoxx/STL->；
-2. `mkdocs.yml` 的 `site_url` 为 `https://juanniaoxx.github.io/STL-/`，`extra.repo` 指向本仓库；
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**；
-4. 推送到 `main` 后，`.github/workflows/deploy.yml` 会安装依赖、运行 `scripts/build_site.py`、`mkdocs build --strict`、`check_links.py`，再发布。
-
-## 六、说明
-
-译文仅供学习交流，原书版权归原作者与出版方所有。请勿将整本译文用于商业用途。
+本书译文仅供学习交流。原书版权归 侯捷 与 华中科技大学出版社 所有，请勿用于商业用途。
