@@ -32,6 +32,7 @@ theme:
         name: 切换到浅色模式
   features:
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - navigation.tracking
@@ -79,7 +80,16 @@ nav:
       - 第 4 章　序列式容器: chapters/ch04.md
       - 第 5 章　关联式容器: chapters/ch05.md
   - 第三卷　算法与配接器:
-      - 第 6 章　算法: chapters/ch06.md
+      - 第 6 章　算法:
+          - "章首与导读": chapters/ch06/index.md
+          - "6.1 算法概观": chapters/ch06/61-算法概观.md
+          - "6.2 算法的泛化过程": chapters/ch06/62-算法的泛化过程.md
+          - "6.3 数值算法&lt;stl_numeric.h&gt;": chapters/ch06/63-数值算法stl_numerich.md
+          - "6.4 基本算法&lt;stl_algobase.h&gt;": chapters/ch06/64-基本算法stl_algobaseh.md
+          - "6.5 Set相关算法": chapters/ch06/65-set相关算法.md
+          - "6.6 heap算法": chapters/ch06/66-heap算法.md
+          - "6.7 其它算法": chapters/ch06/67-其它算法.md
+          - "原书脚注": chapters/ch06/原书脚注.md
       - 第 7 章　仿函数: chapters/ch07.md
       - 第 8 章　配接器: chapters/ch08.md
   - 前言: preface.md
@@ -122,3 +132,4 @@ extra_css:
 
 extra_javascript:
   - assets/js/book.js
+  - assets/js/chapter-redirect.js
